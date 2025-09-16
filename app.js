@@ -19,14 +19,25 @@ async function criarTela(urlImagem){
     let img = document.createElement('img')
     img.src = urlImagem
 
+    
     container.appendChild(img)
 
 }
 async function carregarTela() {
-    const raca = document.getElementById('nome').value //ESSA LINHA RECEBE O VALOR DO 
-    const imagens = await buscarImagens(raca)//IMAGENS RECEBE O VALOR DA RACA
+    const raca = document.getElementById('nome').value
+    const imagens = await buscarImagens(raca) 
+    container.replaceChildren()
     imagens.forEach(criarTela)
 }
 
 
- botaoPesquisar.addEventListener('click', carregarTela)
+botaoPesquisar.addEventListener('click', carregarTela)
+
+document.getElementById('nome').addEventListener('keydown', async function(event){
+    if (event.key === 'Enter') {
+        // Impede o comportamento padrão do Enter (quebrar linha ou submeter)
+        event.preventDefault();
+        // Chama a sua função aqui
+        await carregarTela();}
+})
+
